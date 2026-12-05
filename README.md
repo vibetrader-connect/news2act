@@ -1,10 +1,18 @@
-# structure.md — Agentic Financial News & Sentiment Loop
+# Agentic Financial News, Sentiment Loop, Tools, Images, Voice assistance and PAL
 
-**Big picture:** scrape fresh news → qwen3 summarises and *calls a tool* that writes a CSV → FinBERT scores sentiment *in parallel* → sentiment is merged back into the same CSV. Everything is local and CPU-only.
+Creater: vmanjunathan@gmail.com
+MMYYYY: 122026
+
+**Big picture:** 
+ - Scrape fresh news → qwen3 summarises and *calls a tool* that writes a CSV → FinBERT scores sentiment *in parallel* → sentiment is merged back into the same CSV. Everything is local and CPU-only.
+ - Voice Assitance
+ - Tooling 
 
 ---
 
-## 1. Folder layout
+## 1. Folder layout for Agentic news Loop
+
+Note: Any file or folder ends with _exp ==> it is duplicated file from original for experiment purpoose
 
 ```
 agentic_fin_news/
@@ -20,6 +28,14 @@ agentic_fin_news/
 ├── structure.md          # this file
 ├── data/                 # (auto) financial_news_summary.csv
 └── logs/                 # (auto) agent_activity.log (+ rotated .1 .2 .3)
+```
+
+# 1.1 Folder Layout for Tooling, voice Assistance, PAL-LLM
+```
+agentic_fin_news/
+|__Tools_Learning         # Experiments about tools and functions, PAL-LLM
+|__Voice_Asst             # Experiments about voice assitance, image, audio inputs
+
 ```
 
 ## 2. Execution flow (parallel part marked ║)
