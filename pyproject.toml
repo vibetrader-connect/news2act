@@ -13,6 +13,11 @@ dependencies = [
     "pandas>=2.1",                             # CSV read/update/write
     "httpx>=0.27",                             # HTTP client for feeds and pages
     "streamlit>=1.67.0",
+    "sounddevice>=0.5.6",
+    "scipy>=1.17.1",
+    "requests>=2.34.2",
+    "pyttsx3>=2.99",
+    "openai>=3.65.0",
 ]
 
 [tool.uv]

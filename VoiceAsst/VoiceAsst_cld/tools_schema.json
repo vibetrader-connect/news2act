@@ -1,0 +1,169 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "create_folder",
+      "description": "Create a new folder or directory and switch the active working directory into it.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "folder_path": {
+            "type": "string",
+            "description": "Full path (e.g., 'C:/my_project') or relative folder name."
+          }
+        },
+        "required": [
+          "folder_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write_text_file",
+      "description": "Create a new text file or overwrite an existing file with text content.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Name or path of the file (e.g., 'notes.txt')."
+          },
+          "content": {
+            "type": "string",
+            "description": "The text content to write into the file."
+          }
+        },
+        "required": [
+          "file_path",
+          "content"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "copy_file",
+      "description": "Copy a file from source_path to destination_path.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source_path": {
+            "type": "string",
+            "description": "Path to the existing file."
+          },
+          "destination_path": {
+            "type": "string",
+            "description": "Target file or folder path."
+          }
+        },
+        "required": [
+          "source_path",
+          "destination_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "move_file",
+      "description": "Move (cut and paste) a file from source_path to destination_path.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source_path": {
+            "type": "string",
+            "description": "Path to the existing file."
+          },
+          "destination_path": {
+            "type": "string",
+            "description": "Target file or folder path."
+          }
+        },
+        "required": [
+          "source_path",
+          "destination_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "run_python_script",
+      "description": "Safely execute a local .py script after the user confirms (typed or spoken yes/no). Returns the script's printed output and exit code.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "script_path": {
+            "type": "string",
+            "description": "Path to the .py script."
+          }
+        },
+        "required": [
+          "script_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "run_windows_command",
+      "description": "Run a Windows Command Prompt (cmd.exe) command in the active folder. Use this for Windows CLI tasks like 'dir', 'ipconfig', 'systeminfo', 'tasklist', 'whoami', 'findstr', 'where', 'uv init', or 'pip list'. Destructive commands (del, rmdir, format, shutdown, taskkill...) ask the user for permission first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "The Windows cmd.exe command string to execute."
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "load_image",
+      "description": "Load an image file (png, jpg, jpeg, gif, webp, bmp) so the model can look at it. The image is attached to the next message. Use when the user asks you to look at, describe, or read a picture or screenshot from disk.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Full path (e.g., 'C:/pics/cat.png') or a path relative to the active folder."
+          }
+        },
+        "required": [
+          "file_path"
+        ]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "load_audio",
+      "description": "Load a WAV audio file so it can be transcribed to text and added to the conversation. Use when the user asks you to listen to, transcribe, or summarise a recording on disk.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "file_path": {
+            "type": "string",
+            "description": "Full path or relative path to a .wav file."
+          }
+        },
+        "required": [
+          "file_path"
+        ]
+      }
+    }
+  }
+]
